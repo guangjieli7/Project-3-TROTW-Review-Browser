@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import './App.css'
+import ReviewCard from './components/ReviewCard.jsx'
 
 function App() {
  const [data, setData] = useState(null)
@@ -14,20 +15,18 @@ function App() {
   )
   .then (json => setData(json.reports))
   .catch(err => setError(err.message))
-  .finally(() => {
-   //setTimeout(() => 
-    setLoading(false)
-   //, 0)
-   })
+  .finally(() => {setLoading(false)})
   }, [])
  return (
  <>
   {loading && <p>Loading...</p>}
   {error && <p>Error: {error}</p>}
   {!loading && !error && (
-  <ul>
-   {data?.map(review => <li key={review.id}>{review.product}: {review.rating}</li>)}
-  </ul>
+   <div className = "cardContainer">
+    {data?.filter(review => review.category === "Running On Empty").map(review => 
+     <ReviewCard product = {review.product} manufacturer = {review.manufacturer} videoCode = {review.videoCode} rating = {review.rating}></ReviewCard>
+    )}
+   </div>
   )}
  </>
  )

@@ -1,0 +1,19 @@
+.cardContainer{
+ display: grid;
+ justify-content: center;
+ align-content: center;
+ grid-template-columns: repeat(auto-fit, 360px);
+ gap: 10dvw;
+}
+
+.card{
+ max-width: 30dvw;
+ min-width: 400px;
+ box-shadow: 0 2px 4px 0 black;
+ transition: 0.3s;
+ border-radius: 4px;
+ padding: 1dvw;
+}
+.card:hover{
+ box-shadow: 0 4px 8px 0 black;
+}
