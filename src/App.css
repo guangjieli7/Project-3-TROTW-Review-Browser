@@ -8,7 +8,7 @@
 
 .card{
  max-width: 30dvw;
- min-width: 400px;
+ min-width: 360px;
  box-shadow: 0 2px 4px 0 black;
  transition: 0.3s;
  border-radius: 4px;
@@ -16,4 +16,14 @@
 }
 .card:hover{
  box-shadow: 0 4px 8px 0 black;
+}
+
+.searchbar {
+ display: flex;
+ width: 30dvw;
+ margin-inline: auto;
+ margin-bottom: 4dvh;
+}
+.searchbar input{
+ width: 100%;
 }
