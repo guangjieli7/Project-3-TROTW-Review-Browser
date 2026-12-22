@@ -3,16 +3,18 @@ import "./App.css";
 import ReviewCard from "./components/ReviewCard.jsx";
 import SearchBar from "./components/SearchBar.jsx";
 import SortReviews from "./components/SortReviews.jsx";
+import useFetch from "./hooks/useFetch";
 
 function App() {
- const [data, setData] = useState(null);
- const [loading, setLoading] = useState(true);
- const [error, setError] = useState(null);
  const [query, setQuery] = useState("");
  const [sort, setSort] = useState("date");
  const [order, setOrder] = useState("desc");
  const [visibleCount, setVisibleCount] = useState(15);
- const [retryCount, setRetryCount] = useState(0);
+
+
+ const {data, loading, error, retry, retryCount} = useFetch("https://thereportoftheweekapi.com/api/v1/reports/")
+ // Error test
+ // const {data, loading, error, retry, retryCount} = useFetch("https://wronglink.com/api/v1/wrongdata/")
 
  const filteredReviews = (data ?? []).filter((review) => {
   const text = `${review.product ?? ""} ${review.manufacturer ?? ""}`.toLowerCase();
@@ -31,18 +33,6 @@ function App() {
 
  const visibleReviews = sortedReviews.slice(0, visibleCount);
 
- useEffect(() => {
-  setLoading(true);
-  setError(null);
-  fetch("https://thereportoftheweekapi.com/api/v1/reports/")
-   .then((res) => {
-    if (!res.ok) throw new Error(`Request failed: ${res.status}`);
-    return res.json();
-   })
-   .then((json) => setData(json.reports))
-   .catch((err) => setError(err.message))
-   .finally(() => setLoading(false));
- }, [retryCount]);
  return (
   <>
    {loading && (
@@ -58,7 +48,7 @@ function App() {
    {error && (
     <>
      <p className="status-text">Error: {error}</p>
-     <button className="button" onClick={() => setRetryCount((count) => count + 1)}>
+     <button className="button" onClick={retry}>
       Try again ({retryCount} attempts)
      </button>
     </>
