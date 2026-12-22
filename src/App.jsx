@@ -9,9 +9,10 @@ function App() {
  const [loading, setLoading] = useState(true)
  const [error, setError] = useState(null)
  const [query, setQuery] = useState("")
- const [sort, setSort] = useState("rating")
+ const [sort, setSort] = useState("date")
  const [order, setOrder] = useState("desc")
  const [visibleCount, setVisibleCount] = useState(15)
+ const [retryCount, setRetryCount] = useState(0)
 
  const filteredReviews = (
   (data ?? []).filter((review) => {
@@ -32,6 +33,8 @@ function App() {
  const visibleReviews = sortedReviews.slice(0, visibleCount)
 
  useEffect(() => {
+ setLoading(true)
+ setError(null)
  fetch("https://thereportoftheweekapi.com/api/v1/reports/")
   .then (res =>
    {if (!res.ok) throw new Error(`Request failed: ${res.status}`)
@@ -43,13 +46,26 @@ function App() {
    // Test loading
    //setTimeout(() => 
     setLoading(false)
-   //, 0)
+   //, 5000)
    })
-  }, [])
+  }, [retryCount])
  return (
  <>
-  {loading && <p>Loading...</p>}
-  {error && <p>Error: {error}</p>}
+  {loading && (
+   <>
+    <p className = "status-text">Loading...</p>
+    <div className = "cardContainer skeleton" aria-busy = "true">
+     {Array.from({length: 6}, (_, i) => (
+      <div className="card" key={i} aria-hidden="true" />
+     ))}
+    </div>
+   </>)}
+  {error && (
+   <>
+    <p className = "status-text">Error: {error}</p>
+    <button className = "button" onClick={() => setRetryCount(count => count + 1)}>Try again ({retryCount} attempts)</button>
+    </>
+   )}
   {!loading && !error && (
    <div className='flex-row'>
     <SearchBar query = {query} onChange = {setQuery}></SearchBar>
@@ -71,7 +87,7 @@ function App() {
      )}
     </div>
     {visibleCount < sortedReviews.length && (
-     <button className = "load-button" onClick={() => setVisibleCount((count) => count + 15)}>Show more</button>
+     <button className = "button" onClick={() => setVisibleCount((count) => count + 15)}>Show more</button>
     )}
    </>
   )}

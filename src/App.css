@@ -7,12 +7,27 @@
 }
 
 .card{
+ display: flex;
+ flex-direction: column;
+ height: 100%;
  max-width: 30dvw;
  min-width: 360px;
  box-shadow: 0 2px 4px 0 black;
  transition: 0.3s;
  border-radius: 4px;
  padding: 1dvw;
+ text-align: center;
+}
+.card h1{
+ display: -webkit-box;
+ min-height: 2.4em;
+ -webkit-box-orient: vertical;
+ -webkit-line-clamp: 2;
+ line-clamp: 2;
+ overflow: hidden;
+}
+.card a{
+ margin-top: auto;
 }
 .card:hover{
  box-shadow: 0 4px 8px 0 black;
@@ -33,8 +48,21 @@
  width: 100%;
 }
 
-.load-button{
+.button{
  display: flex;
- margin: 4dvh;
+ margin-top: 6dvh;
  margin-inline: auto;
+}
+
+.cardContainer.skeleton{
+ margin-top: 60px;
+}
+.cardContainer.skeleton .card{
+ background: #eee;
+ min-height: 520px;
+}
+
+.status-text{
+ text-align: center;
+ align-content: center;
 }

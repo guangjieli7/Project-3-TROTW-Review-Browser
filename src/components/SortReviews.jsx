@@ -6,8 +6,8 @@ function SortReviews({sort, onSortChange, order, onOrderChange}){
     onChange = {(s) => onSortChange(s.target.value)}
     aria-label = "Sort by"
    >
-    <option value = "rating">Rating</option>
     <option value = "date">Date</option>
+    <option value = "rating">Rating</option>
    </select>
    <select 
     value = {order}

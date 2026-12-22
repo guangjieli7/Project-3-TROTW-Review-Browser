@@ -8,7 +8,7 @@ function ReviewCard({product, manufacturer, videoCode, rating, date}){
     <h1>{product}</h1>
     <img src={thumbLink}></img>
     <p>Rating: {rating}</p>
-    <p>Date Released: {date}</p>
+    <p>Review Date: {date}</p>
     <a href = {vidLink}>Watch Review Video</a>
    </div>
   </>

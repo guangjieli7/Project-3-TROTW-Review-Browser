@@ -1,0 +1,7 @@
+:root{
+ font-family: "Verdana", "Helvetica", "Arial", sans-serif;
+}
+
+button, select, input{
+ font: inherit;
+}
