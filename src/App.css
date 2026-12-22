@@ -18,11 +18,16 @@
  box-shadow: 0 4px 8px 0 black;
 }
 
-.searchbar {
+.flex-row{
  display: flex;
- width: 30dvw;
- margin-inline: auto;
+ flex-direction: row;
+ align-content: center;
+ justify-content: center;
  margin-bottom: 4dvh;
+}
+
+.searchbar {
+ width: 30dvw;
 }
 .searchbar input{
  width: 100%;

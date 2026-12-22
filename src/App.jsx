@@ -2,18 +2,28 @@ import { useState, useEffect } from 'react'
 import './App.css'
 import ReviewCard from './components/ReviewCard.jsx'
 import SearchBar from './components/SearchBar.jsx'
+import SortReviews from './components/SortReviews.jsx'
 
 function App() {
  const [data, setData] = useState(null)
  const [loading, setLoading] = useState(true)
  const [error, setError] = useState(null)
  const [query, setQuery] = useState("")
+ const [sort, setSort] = useState("rating")
+ const [order, setOrder] = useState("desc")
 
  const filteredReviews = (
-  data?.filter((review) => {
+  (data ?? []).filter((review) => {
    const text = (`${review.product ?? ""} ${review.manufacturer ?? ""}`).toLowerCase()
   return (review.category === "Running On Empty" && text.includes(query.trim().toLowerCase())
  )}))
+
+ const sortedReviews = (
+  [...filteredReviews].sort((a, b) => {
+   const valA = sort === "rating" ? Number(a.rating) : new Date(a.dateReleased).getTime()
+   const valB = sort === "rating" ? Number(b.rating) : new Date(b.dateReleased).getTime()
+  return order === "asc" ? valA - valB : valB - valA
+  }))
 
  useEffect(() => {
  fetch("https://thereportoftheweekapi.com/api/v1/reports/")
@@ -35,13 +45,21 @@ function App() {
   {loading && <p>Loading...</p>}
   {error && <p>Error: {error}</p>}
   {!loading && !error && (
-   <SearchBar query={query} onChange={setQuery}></SearchBar>
+   <div className='flex-row'>
+    <SearchBar query = {query} onChange = {setQuery}></SearchBar>
+    <SortReviews sort = {sort} onSortChange = {setSort} order = {order} onOrderChange = {setOrder}></SortReviews>
+   </div>
   )}
   {!loading && !error && (
    <div className = "cardContainer">
-    {filteredReviews.map((review) =>
+    {sortedReviews.map((review) =>
      <ReviewCard
-      key = {review.id}  product = {review.product} manufacturer = {review.manufacturer} videoCode = {review.videoCode} rating = {review.rating}>
+      key = {review.id}
+      product = {review.product}
+      manufacturer = {review.manufacturer}
+      videoCode = {review.videoCode}
+      rating = {review.rating}
+      date = {review.dateReleased}>
      </ReviewCard>
     )}
    </div>
