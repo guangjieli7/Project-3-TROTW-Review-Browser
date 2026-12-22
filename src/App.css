@@ -33,10 +33,20 @@
  box-shadow: 0 4px 8px 0 black;
 }
 
+.card.high{
+ background-color: rgb(128, 255, 128);
+}
+.card.medium{
+ background-color: rgb(255, 255, 128);
+}
+.card.low{
+ background-color: rgb(255, 128, 128);
+}
+
 .flex-row{
  display: flex;
  flex-direction: row;
- align-content: center;
+ align-items: stretch;
  justify-content: center;
  margin: 4dvh;
 }
@@ -65,4 +75,8 @@
 .status-text{
  text-align: center;
  align-content: center;
+}
+
+button, input, select{
+ padding: 10px;
 }

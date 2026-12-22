@@ -1,9 +1,10 @@
 function ReviewCard({product, manufacturer, videoCode, rating, date}){
  const thumbLink = `https://img.youtube.com/vi/${videoCode}/mqdefault.jpg`
  const vidLink = `https://www.youtube.com/watch?v=${videoCode}`
+ const score = !Number(rating) ? '' : rating >= 8 ? "high" : rating >=4 ? "medium" : "low"
  return(
   <>
-   <div className="card">
+   <div className={`card ${score}`}>
     <h2>{manufacturer}</h2>
     <h1>{product}</h1>
     <img src={thumbLink}></img>
