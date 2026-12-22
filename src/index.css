@@ -2,6 +2,10 @@
  font-family: "Verdana", "Helvetica", "Arial", sans-serif;
 }
 
+body{
+  background-color: #f4f6f8;
+}
+
 button, select, input{
  font: inherit;
 }

@@ -34,13 +34,13 @@
 }
 
 .card.high{
- background-color: rgb(128, 255, 128);
+ background-color: rgb(192, 255, 192);
 }
 .card.medium{
- background-color: rgb(255, 255, 128);
+ background-color: rgb(255, 255, 192);
 }
 .card.low{
- background-color: rgb(255, 128, 128);
+ background-color: rgb(255, 192, 192);
 }
 
 .flex-row{
@@ -79,4 +79,23 @@
 
 button, input, select{
  padding: 10px;
+}
+
+@media (max-width: 600px){
+  .flex-row {
+    flex-direction: column;
+    align-items: stretch;
+    margin: 1dvh;
+  }
+
+  .searchbar,
+  .sort {
+    width: 100%;
+    max-width: none;
+  }
+
+  .sort select {
+    flex: 1;
+    min-width: 0;
+  }
 }
