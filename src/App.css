@@ -23,12 +23,18 @@
  flex-direction: row;
  align-content: center;
  justify-content: center;
- margin-bottom: 4dvh;
+ margin: 4dvh;
 }
 
-.searchbar {
+.searchbar{
  width: 30dvw;
 }
 .searchbar input{
  width: 100%;
+}
+
+.load-button{
+ display: flex;
+ margin: 4dvh;
+ margin-inline: auto;
 }

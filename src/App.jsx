@@ -11,6 +11,7 @@ function App() {
  const [query, setQuery] = useState("")
  const [sort, setSort] = useState("rating")
  const [order, setOrder] = useState("desc")
+ const [visibleCount, setVisibleCount] = useState(15)
 
  const filteredReviews = (
   (data ?? []).filter((review) => {
@@ -23,7 +24,12 @@ function App() {
    const valA = sort === "rating" ? Number(a.rating) : new Date(a.dateReleased).getTime()
    const valB = sort === "rating" ? Number(b.rating) : new Date(b.dateReleased).getTime()
   return order === "asc" ? valA - valB : valB - valA
-  }))
+  })
+ )
+
+ useEffect(() => {setVisibleCount(15)}, [query, sort, order])
+
+ const visibleReviews = sortedReviews.slice(0, visibleCount)
 
  useEffect(() => {
  fetch("https://thereportoftheweekapi.com/api/v1/reports/")
@@ -51,18 +57,23 @@ function App() {
    </div>
   )}
   {!loading && !error && (
-   <div className = "cardContainer">
-    {sortedReviews.map((review) =>
-     <ReviewCard
-      key = {review.id}
-      product = {review.product}
-      manufacturer = {review.manufacturer}
-      videoCode = {review.videoCode}
-      rating = {review.rating}
-      date = {review.dateReleased}>
-     </ReviewCard>
+   <>
+    <div className = "cardContainer">
+     {visibleReviews.map((review) =>
+      <ReviewCard
+       key = {review.id}
+       product = {review.product}
+       manufacturer = {review.manufacturer}
+       videoCode = {review.videoCode}
+       rating = {review.rating}
+       date = {review.dateReleased}>
+      </ReviewCard>
+     )}
+    </div>
+    {visibleCount < sortedReviews.length && (
+     <button className = "load-button" onClick={() => setVisibleCount((count) => count + 15)}>Show more</button>
     )}
-   </div>
+   </>
   )}
  </>
  )

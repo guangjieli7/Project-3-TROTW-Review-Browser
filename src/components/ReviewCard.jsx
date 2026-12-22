@@ -1,5 +1,6 @@
 function ReviewCard({product, manufacturer, videoCode, rating, date}){
  const thumbLink = `https://img.youtube.com/vi/${videoCode}/mqdefault.jpg`
+ const vidLink = `https://www.youtube.com/watch?v=${videoCode}`
  return(
   <>
    <div className="card">
@@ -8,6 +9,7 @@ function ReviewCard({product, manufacturer, videoCode, rating, date}){
     <img src={thumbLink}></img>
     <p>Rating: {rating}</p>
     <p>Date Released: {date}</p>
+    <a href = {vidLink}>Watch Review Video</a>
    </div>
   </>
  )
