@@ -4,7 +4,9 @@ Browse food reviews from The Report of the Week's Running on Empty series on You
 
 Made using Vite, React, and JavaScript.
 
-Live site: https://trotw-review-browser.netlify.app/
+API Used: [The Report of the Week API](https://thereportoftheweekapi.com/api/v1/reports/)
+
+Live site: https://project-3-trotw-review-browser.netlify.app/
 
 To run locally:
 (Node.js and npm required)
